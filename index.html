@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adobe Analytics Clickstream Tracking Demo</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Frontend Analytics Engineer Portfolio Project</p>
+      <h1>Adobe Analytics Clickstream Tracking Demo</h1>
+      <p class="subtitle">
+        JavaScript-based event mapping, data layer governance, beacon validation,
+        clickstream QA, and A/B test instrumentation.
+      </p>
+    </div>
+    <button id="themeToggle" class="secondary-btn" data-track="theme_toggle">Toggle Theme</button>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>Product Experience</h2>
+        <p>This simulated product page captures user behavior and maps frontend actions into Adobe Analytics-style variables.</p>
+
+        <div class="product">
+          <div class="product-image">AA</div>
+          <div>
+            <h3>Analytics Pro Dashboard</h3>
+            <p>Plan: Enterprise</p>
+            <p>Price: $299/month</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button data-track="product_view" data-product="Analytics Pro Dashboard">View Details</button>
+          <button data-track="add_to_cart" data-product="Analytics Pro Dashboard">Add to Cart</button>
+          <button data-track="start_trial" data-product="Analytics Pro Dashboard">Start Trial</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>A/B Test Instrumentation</h2>
+        <p>Experiment assignment is tracked as part of the analytics payload.</p>
+        <div id="experimentVariant" class="variant"></div>
+        <button data-track="experiment_cta_click">Click Experiment CTA</button>
+      </article>
+
+      <article class="card">
+        <h2>Search Tracking</h2>
+        <p>Search terms are normalized and mapped into the analytics data layer.</p>
+        <form id="searchForm">
+          <input id="searchInput" type="search" placeholder="Search reports, dashboards, users..." />
+          <button type="submit">Search</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Governance Rules</h2>
+        <ul>
+          <li>Standardized event names</li>
+          <li>Required fields validated before beacon send</li>
+          <li>Duplicate event detection</li>
+          <li>Timestamped clickstream log</li>
+          <li>Debug panel for QA review</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="dashboard">
+      <article class="card wide">
+        <div class="panel-header">
+          <h2>Adobe-Style Data Layer</h2>
+          <button id="clearLog" class="secondary-btn">Clear Log</button>
+        </div>
+        <pre id="dataLayerOutput">{}</pre>
+      </article>
+
+      <article class="card wide">
+        <h2>Beacon QA Console</h2>
+        <p class="small">This panel simulates validation from frontend trigger → event mapping → beacon payload.</p>
+        <div id="qaStatus" class="qa-status">No beacon sent yet.</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Status</th>
+              <th>Adobe Variables</th>
+            </tr>
+          </thead>
+          <tbody id="eventTable"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Built to demonstrate Adobe Analytics implementation skills:
+      JavaScript tracking, clickstream events, data governance, QA, debugging, and reporting validation.
+    </p>
+  </footer>
+
+  <script src="assets/tracking-schema.js"></script>
+  <script src="assets/analytics-engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
